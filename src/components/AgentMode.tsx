@@ -80,8 +80,9 @@ export default function AgentMode({
     };
 
     setLastAssistantMessageId(assistantMessageId);
-
+    // Add the user message and assistant placeholder to the conversation immediately
     setMessages((prev) => [...prev, userMessage, assistantMessage]);
+
     const userInput = input;
     setInput("");
     setIsLoading(true);
@@ -317,24 +318,11 @@ export default function AgentMode({
       <div className="mx-6 mb-2 text-xs text-slate-500">
         <div>Debug: lastAssistantMessageId: {lastAssistantMessageId ?? 'none'}</div>
         <div>Messages: {messages.length}</div>
-      </div>
-
-      {/* Floating debug overlay for live visibility */}
-      <div className="fixed right-4 bottom-4 z-50 w-80 max-h-64 overflow-auto bg-black/80 text-white p-3 rounded-lg border border-white/10 shadow-lg">
-        <div className="flex justify-between items-center mb-2">
-          <strong>Debug Overlay</strong>
-          <span className="text-[11px] text-slate-300">Events: {debugLogs.length}</span>
-        </div>
-        <div className="text-[12px] text-slate-300 mb-2">LastAssistantId: {lastAssistantMessageId ?? 'none'}</div>
-        <div className="text-[12px] text-slate-300 mb-2">Messages: {messages.length}</div>
-        <div className="text-[11px] overflow-y-auto max-h-40 space-y-1">
-          {debugLogs.length === 0 ? (
-            <div className="text-slate-400">(no events)</div>
-          ) : (
-            debugLogs.map((d, i) => (
-              <div key={i} className="leading-5 text-[12px]">{d}</div>
-            ))
-          )}
+        <div className="mt-2 text-[11px] text-slate-400">Recent events:</div>
+        <div className="max-h-28 overflow-y-auto text-[11px] text-slate-300">
+          {debugLogs.slice(0, 8).map((d, i) => (
+            <div key={i} className="leading-5">{d}</div>
+          ))}
         </div>
       </div>
 
